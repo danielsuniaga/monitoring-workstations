@@ -90,15 +90,17 @@ El detalle completo de eventos, correlaciones y exclusiones esta en `EVENT-MAP.m
 El asunto de accesos tiene el formato:
 
 ```text
-Intento de inicio de sesion - True - RDP - WSOFISAMBMAIN | Hardware | Investments
-Intento de inicio de sesion - False - TEAMVIEWER - WSOFISAMBMAIN | Hardware | Investments
+Intento de inicio de sesion - True - RDP - WSOFISAMBMAIN - Viernes, 11/12/2026 | Hardware | Investments
+Intento de inicio de sesion - False - TEAMVIEWER - WSOFISAMBMAIN - Viernes, 11/12/2026 | Hardware | Investments
 ```
+
+La fecha es la del evento, en español y con formato `Viernes, 11/12/2026`, justo después del nombre de la estación.
 
 El asunto de energia usa el mismo pie, con otro prefijo:
 
 ```text
-Evento de estacion - True - ENCENDIDO - WSOFISAMBMAIN | Hardware | Investments
-Evento de estacion - False - APAGADO_REPENTINO - WSOFISAMBMAIN | Hardware | Investments
+Evento de estacion - True - ENCENDIDO - WSOFISAMBMAIN - Viernes, 11/12/2026 | Hardware | Investments
+Evento de estacion - False - APAGADO_REPENTINO - WSOFISAMBMAIN - Viernes, 11/12/2026 | Hardware | Investments
 ```
 
 `WSOFISAMBMAIN` es obtenido automaticamente mediante el nombre local de Windows; no

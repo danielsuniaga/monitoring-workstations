@@ -722,6 +722,16 @@ function Collect-AnyDeskAlerts {
     $State.AnyDeskLastTimestamp = $maxUtc.ToString('o')
 }
 
+function Get-AlertDateLabel {
+    param([Parameter(Mandatory)][datetime]$Timestamp)
+
+    $culture = [Globalization.CultureInfo]::GetCultureInfo('es-CO')
+    $dayName = $culture.TextInfo.ToTitleCase(
+        $culture.DateTimeFormat.GetDayName($Timestamp.DayOfWeek)
+    )
+    return '{0}, {1:dd/MM/yyyy}' -f $dayName, $Timestamp
+}
+
 function Send-PendingAlerts {
     $remaining = @()
     foreach ($alert in $script:queue) {
@@ -740,7 +750,8 @@ function Send-PendingAlerts {
             else {
                 'ALERTA DE ACCESO'
             }
-            $subject = "$subjectPrefix - $($alert.Result) - $($alert.Method) - $($alert.Computer) | Hardware | Investments"
+            $eventDate = Get-AlertDateLabel -Timestamp ([datetime]$alert.Timestamp)
+            $subject = "$subjectPrefix - $($alert.Result) - $($alert.Method) - $($alert.Computer) - $eventDate | Hardware | Investments"
             $body = @"
 $bodyTitle
 
